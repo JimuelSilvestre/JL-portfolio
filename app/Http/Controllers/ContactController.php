@@ -18,7 +18,7 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'max:5000'],
         ]);
 
-        Mail::to(config('mail.from.address'))->send(
+        Mail::to(config('mail.to.address'))->send(
             new PortfolioContactMail(
                 name: $validated['name'],
                 email: $validated['email'],
