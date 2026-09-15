@@ -62,4 +62,4 @@ RUN printf '<VirtualHost *:80>\n\
 
 EXPOSE 80
 
-CMD ["sh", "-c", "touch database/database.sqlite && php artisan migrate --force && apache2-foreground"]
+CMD ["sh", "-c", "mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs bootstrap/cache && touch database/database.sqlite && chown -R www-data:www-data storage bootstrap/cache database/database.sqlite && chmod -R 775 storage bootstrap/cache && php artisan migrate --force && apache2-foreground"]
