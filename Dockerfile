@@ -40,8 +40,6 @@ RUN composer install \
     --optimize-autoloader \
     --no-interaction
 
-RUN touch database/database.sqlite \
-    && php artisan migrate --force
 
 COPY --from=frontend /app/public/build ./public/build
 
@@ -58,4 +56,4 @@ RUN printf '<VirtualHost *:80>\n\
 
 EXPOSE 80
 
-CMD ["apache2-foreground"]
+CMD ["sh", "-c", "touch database/database.sqlite && php artisan migrate --force && apache2-foreground"]
