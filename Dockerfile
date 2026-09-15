@@ -40,6 +40,9 @@ RUN composer install \
     --optimize-autoloader \
     --no-interaction
 
+RUN touch database/database.sqlite \
+    && php artisan migrate --force
+
 COPY --from=frontend /app/public/build ./public/build
 
 RUN chown -R www-data:www-data storage bootstrap/cache \
